@@ -389,7 +389,7 @@ public class formVeiculo extends javax.swing.JFrame {
         Veiculo v  = boV.buscarporid(id);
         
         String modelo = txtModelo.getText();
-        String marca = txtModelo.getText();
+        String marca = txtmarca.getText();
         String placa = txtPlaca.getText();
         Integer ano = Integer.parseInt(txtAno.getText());
         String cpf = txtDadosPessoais.getText();
@@ -397,7 +397,7 @@ public class formVeiculo extends javax.swing.JFrame {
         if(modelo.isEmpty()) modelo = v.getModelo();
         if(marca.isEmpty()) marca = v.getMarca();
         if(placa.isEmpty()) placa = v.getPlaca();
-        if(ano == null) ano = v.getAno();
+        if(txtAno.getText().isEmpty()) ano = v.getAno();
         if(cpf.isEmpty()) cpf = v.getPessoa().getCpf();
         
         v.setModelo(modelo);

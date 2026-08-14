@@ -42,7 +42,7 @@ public class DAOveiculos {
     }
     
     public void Atualizar(Veiculo v ){
-        String sql = "UPDATE Veiculo SET modelo = ? ,marca= ? ,placa = ? ,ano= ? ,idpessoa= ? WHERE idveiculo = ?";
+        String sql = "UPDATE Veiculo SET modelo = ? ,marca= ? ,placa = ? ,ano = ? ,idpessoa = ? WHERE idveiculo = ?";
         try{
             PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setString(1, v.getModelo());
@@ -134,6 +134,7 @@ public class DAOveiculos {
         Pessoa p;
         try{
             PessoaDAO dao = new PessoaDAO();
+             v.setIdveiculo(rs.getInt("idveiculo"));
              v.setModelo(rs.getString("modelo"));
              v.setMarca(rs.getString("marca"));
              v.setPlaca(rs.getString("placa"));
